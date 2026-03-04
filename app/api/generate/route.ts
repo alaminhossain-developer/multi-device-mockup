@@ -49,7 +49,7 @@ async function takeScreenshot(url: string, width: number, height: number) {
     await page.setViewport({ width, height });
 
     await page.goto(url, { waitUntil: "networkidle2", timeout: 45_000 });
-    await page.waitForTimeout(800);
+    await new Promise((r) => setTimeout(r, 800));
 
     const buf = await page.screenshot({ type: "png" });
     return Buffer.from(buf as Buffer);
