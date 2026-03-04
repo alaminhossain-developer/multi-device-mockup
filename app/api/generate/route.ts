@@ -25,11 +25,11 @@ async function launchBrowser() {
     const chromium = (await import("@sparticuz/chromium")).default;
     const puppeteerCore = await import("puppeteer-core");
 
-    return puppeteerCore.default.launch({
-      args: chromium.args,
-      executablePath: await chromium.executablePath(),
-      headless: chromium.headless,
-    });
+  return puppeteerCore.default.launch({
+  args: chromium.args,
+  executablePath: await chromium.executablePath(),
+  headless: true,
+});
   }
 
   // ✅ Local (Windows/Mac/Linux): use normal Puppeteer bundled Chromium
